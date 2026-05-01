@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Toyirov Jasur</title>
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0a0a0a;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+    }
+
+    /* ── MENU ── */
+    nav {
+      background-color: #111;
+      border-bottom: 1px solid cyan;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 12px; 
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: none;
+      border: 1px solid cyan;
+      color: cyan;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    nav button:hover, nav button.active {
+      background-color: cyan;
+      color: black;
+    }
+
+    /* ── SAHIFALAR ── */
+    .sahifa {
+      display: none;
+      padding: 50px 20px;
+      animation: pastdan 0.5s ease;
+    }
+
+    .sahifa.active { display: block; }
+
+    @keyframes pastdan {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 { color: cyan; font-size: 34px; margin-bottom: 10px; }
+    h2 { color: cyan; font-size: 20px; }
+    p  { color: gray; font-size: 15px; line-height: 1.7; }
+
+    /* ── AVATAR ── */
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7b61ff, #00e5ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: bold;
+      margin: 0 auto 20px;
+      animation: nur 2s ease infinite;
+    }
+
+    @keyframes nur {
+      0%,100% { box-shadow: 0 0 10px cyan; }
+      50%      { box-shadow: 0 0 40px cyan, 0 0 80px #7b61ff; }
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 28px auto;
+      max-width: 420px;
+    }
+
+    .stat-karta {
+      background: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 14px;
+      padding: 18px 24px;
+      transition: all 0.3s;
+    }
+
+    .stat-karta:hover {
+      border-color: cyan;
+      transform: translateY(-4px);
+    }
+
+    .stat-karta h2 { font-size: 26px; }
+    .stat-karta p  { font-size: 12px; margin-top: 4px; }
+
+    /* ── KONTAKT ── */
+    .kontakt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 340px;
+      margin: 28px auto;
+    }
+
+    .kontakt-item {
+      background: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: white;
+      transition: all 0.3s;
+    }
+
+    .kontakt-item:hover {
+      border-color: cyan;
+      transform: translateX(6px);
+    }
+
+    .kontakt-item span { font-size: 1.4rem; }
+    .kontakt-info { text-align: left; }
+    .kontakt-info small { color: gray; font-size: 12px; }
+    .kontakt-info p { color: white; font-size: 15px; margin: 0; }
+
+    /* ── HAQIMDA ── */
+    .karta {
+      background: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 26px;
+      max-width: 360px;
+      margin: 16px auto;
+      text-align: left;
+    }
+
+    .karta h3 { color: cyan; margin-bottom: 10px; font-size: 16px; }
+
+    /* ── SKILLS ── */
+    .skills {
+      max-width: 380px;
+      margin: 28px auto;
+      text-align: left;
+    }
+
+    .skill-item { margin-bottom: 18px; }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .skill-bar {
+      background: #1a1a1a;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      border: 1px solid #222;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7b61ff, cyan);
+      width: 0%;
+      transition: width 1.5s ease;
+    }
+
+    /* ── LOYIHALAR ── */
+    .loyihalar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 380px;
+      margin: 28px auto;
+    }
+
+    .loyiha-karta {
+      background: #1a1a1a;
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 22px;
+      text-align: left;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .loyiha-karta:hover {
+      border-color: cyan;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,229,255,0.1);
+    }
+
+    .loyiha-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .loyiha-top h3 { color: white; font-size: 16px; }
+
+    .badge {
+      background: rgba(0,229,255,0.15);
+      color: cyan;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,229,255,0.3);
+    }
+
+    .loyiha-karta p { color: gray; font-size: 13px; margin-bottom: 12px; }
+
+    .texnologiyalar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tex {
+      background: #111;
+      border: 1px solid #333;
+      color: #aaa;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 50px;
+      padding: 20px;
+      border-top: 1px solid #1a1a1a;
+      color: gray;
+      font-size: 13px;
+    }
+
+    .footer span { color: cyan; }
+
+  </style>
+</head>
+<body>
+
+  <!-- MENU -->
+  <nav>
+    <button class="active" onclick="ochish('bosh', this)">🏠 Bosh</button>
+    <button onclick="ochish('kontakt', this)">📞 Kontakt</button>
+    <button onclick="ochish('haqimda', this)">👤 Haqimda</button>
+    <button onclick="ochish('skills', this)">💡 Skills</button>
+    <button onclick="ochish('loyihalar', this)">🚀 Loyihalar</button>
+  </nav>
+
+  <!-- BOSH SAHIFA -->
+  <div class="sahifa active" id="bosh">
+    <br>
+    <div class="avatar">TJ</div>
+    <h1>Toyirov Jasur</h1>
+    <p>Veb dasturchi bo'lish yo'lida 🚀</p>
+    <div class="stats">
+      <div class="stat-karta">
+        <h2>8</h2>
+        <p>Darslar</p>
+      </div>
+      <div class="stat-karta">
+        <h2>3</h2>
+        <p>Loyihalar</p>
+      </div>
+      <div class="stat-karta">
+        <h2>100%</h2>
+        <p>Iroda</p>
+      </div>
+    </div>
+    <div class="footer">
+      © 2025 <span>Toyirov Jasur</span> — Barcha huquqlar himoyalangan
+    </div>
+  </div>
+
+  <!-- KONTAKT -->
+  <div class="sahifa" id="kontakt">
+    <h1>Kontakt</h1>
+    <p>Men bilan bog'laning!</p>
+    <div class="kontakt-list">
+      <a href="tel:+998995114344" class="kontakt-item">
+        <span>📞</span>
+        <div class="kontakt-info">
+          <small>Telefon</small>
+          <p>+998 99 511 43 44</p>
+        </div>
+      </a>
+      <a href="https://t.me/jasur_2233" target="_blank" class="kontakt-item">
+        <span>✈️</span>
+        <div class="kontakt-info">
+          <small>Telegram</small>
+          <p>@jasur_2233</p>
+        </div>
+      </a>
+      <a href="mailto:jasurt224@gmail.com" class="kontakt-item">
+        <span>📧</span>
+        <div class="kontakt-info">
+          <small>Gmail</small>
+          <p>jasurt224@gmail.com</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- HAQIMDA -->
+  <div class="sahifa" id="haqimda">
+    <h1>Haqimda</h1>
+    <div class="karta">
+      <h3>👋 Kim men?</h3>
+      <p>Men Toyirov Jasur. Hozirda veb dasturlashni o'rganmoqdaman. HTML, CSS va JavaScript o'rganish yo'lidaman!</p>
+    </div>
+    <div class="karta">
+      <h3>🎯 Maqsadim</h3>
+      <p>Yaqin 1 yil ichida professional veb dasturchi bo'lish va o'z loyihalarimni yaratish!</p>
+    </div>
+    <div class="karta">
+      <h3>⚡ Qiziqishlarim</h3>
+      <p>Veb dizayn, dasturlash, texnologiya yangiliklari va o'z saytlarini yaratish!</p>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="sahifa" id="skills">
+    <h1>Skills</h1>
+    <p>Men o'rganayotgan texnologiyalar</p>
+    <div class="skills">
+      <div class="skill-item">
+        <div class="skill-top"><span>HTML</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>CSS</span><span>65%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>JavaScript</span><span>40%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="40"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span>VSCode</span><span>90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOYIHALAR -->
+  <div class="sahifa" id="loyihalar">
+    <h1>Loyihalar</h1>
+    <p>Men yaratgan saytlar</p>
+    <div class="loyihalar">
+
+      <div class="loyiha-karta">
+        <div class="loyiha-top">
+          <h3>🪪 Shaxsiy Sayt</h3>
+          <span class="badge">Tayyor ✅</span>
+        </div>
+        <p>Bu mening birinchi shaxsiy portfolio saytim. Kontakt, Skills va Loyihalar sahifalari bor.</p>
+        <div class="texnologiyalar">
+          <span class="tex">HTML</span>
+          <span class="tex">CSS</span>
+          <span class="tex">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="loyiha-karta">
+        <div class="loyiha-top">
+          <h3>🧮 Kalkulyator</h3>
+          <span class="badge">Jarayonda ⏳</span>
+        </div>
+        <p>JavaScript yordamida oddiy kalkulyator yasash loyihasi.</p>
+        <div class="texnologiyalar">
+          <span class="tex">HTML</span>
+          <span class="tex">CSS</span>
+          <span class="tex">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="loyiha-karta">
+        <div class="loyiha-top">
+          <h3>🌐 Biznes Sayt</h3>
+          <span class="badge">Rejalashtirilgan 📋</span>
+        </div>
+        <p>Kelajakda biror kompaniya yoki do'kon uchun professional sayt yasash.</p>
+        <div class="texnologiyalar">
+          <span class="tex">HTML</span>
+          <span class="tex">CSS</span>
+          <span class="tex">JavaScript</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function ochish(id, tugma) {
+      document.querySelectorAll('.sahifa').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      tugma.classList.add('active');
+
+      if (id === 'skills') {
+        setTimeout(() => {
+          document.querySelectorAll('.skill-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+          });
+        }, 100);
+      }
+    }
+  </script>
+
+</body>
+</html>
