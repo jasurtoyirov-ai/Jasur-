@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toyirov Jasur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    :root {
+      --bg: #090c10;
+      --bg2: #0f1318;
+      --card: #13181f;
+      --border: #1e2730;
+      --accent: #00e5ff;
+      --accent2: #7b61ff;
+      --text: #e8edf2;
+      --muted: #5a6472;
+      --glow: rgba(0, 229, 255, 0.15);
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+ 
+    /* ── BACKGROUND MESH ── */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-mesh::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 55%;
+      height: 55%;
+      background: radial-gradient(ellipse, rgba(123,97,255,0.12) 0%, transparent 70%);
+      animation: drift1 12s ease-in-out infinite alternate;
+    }
+    .bg-mesh::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      right: -5%;
+      width: 50%;
+      height: 50%;
+      background: radial-gradient(ellipse, rgba(0,229,255,0.10) 0%, transparent 70%);
+      animation: drift2 15s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(4%,6%) scale(1.08); } }
+    @keyframes drift2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-5%,-4%) scale(1.05); } }
+ 
+    /* ── GRID LINES ── */
+    .grid-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+ 
+    /* ── WRAPPER ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 60px 20px;
+    }
+ 
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 56px 48px 48px;
+      max-width: 520px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0,229,255,0.05), 0 40px 80px rgba(0,0,0,0.6);
+      animation: cardIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+ 
+    /* top accent line */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent2));
+      background-size: 200%;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer { from { background-position: 0%; } to { background-position: 200%; } }
+ 
+    /* ── AVATAR ── */
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s 0.2s both;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 2.2rem;
+      color: #fff;
+      letter-spacing: -1px;
+      box-shadow: 0 0 0 4px var(--card), 0 0 0 6px var(--border), 0 0 40px rgba(0,229,255,0.25);
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%,100% { box-shadow: 0 0 0 4px var(--card), 0 0 0 6px var(--border), 0 0 30px rgba(0,229,255,0.2); }
+      50%      { box-shadow: 0 0 0 4px var(--card), 0 0 0 6px rgba(0,229,255,0.4), 0 0 55px rgba(0,229,255,0.35); }
+    }
+ 
+    /* ── NAME & TITLE ── */
+    .name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      text-align: center;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff 30%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.8s 0.3s both;
+    }
+    .tagline {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+      letter-spacing: 0.04em;
+      animation: fadeUp 0.8s 0.4s both;
+    }
+ 
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 32px 0;
+      animation: fadeUp 0.8s 0.45s both;
+    }
+ 
+    /* ── CONTACT ITEMS ── */
+    .contacts { display: flex; flex-direction: column; gap: 14px; }
+ 
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.3s, background 0.3s, transform 0.25s, box-shadow 0.3s;
+      opacity: 0;
+      animation: fadeUp 0.7s forwards;
+    }
+    .contact-item:nth-child(1) { animation-delay: 0.55s; }
+    .contact-item:nth-child(2) { animation-delay: 0.65s; }
+    .contact-item:nth-child(3) { animation-delay: 0.75s; }
+    .contact-item:nth-child(4) { animation-delay: 0.85s; }
+ 
+    .contact-item:hover {
+      border-color: var(--accent);
+      background: rgba(0,229,255,0.05);
+      transform: translateX(6px);
+      box-shadow: 0 0 24px rgba(0,229,255,0.08);
+    }
+ 
+    .icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+    .icon-phone  { background: rgba(0,229,255,0.12); }
+    .icon-tg     { background: rgba(0,136,204,0.15); }
+    .icon-gmail  { background: rgba(234,67,53,0.12); }
+    .icon-user   { background: rgba(123,97,255,0.15); }
+ 
+    .contact-info { flex: 1; }
+    .contact-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+    .contact-value {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .contact-item:hover .contact-value { color: var(--accent); transition: color 0.3s; }
+ 
+    .arrow {
+      color: var(--muted);
+      font-size: 1rem;
+      transition: transform 0.3s, color 0.3s;
+    }
+    .contact-item:hover .arrow { transform: translateX(4px); color: var(--accent); }
+ 
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      animation: fadeUp 0.8s 1s both;
+    }
+    .footer span { color: var(--accent); }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* ── FLOATING PARTICLES ── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { opacity: 0; transform: translateY(0) scale(0); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.2; }
+      100% { opacity: 0; transform: translateY(-100vh) scale(1.5); }
+    }
+ 
+    @media (max-width: 480px) {
+      .card { padding: 40px 24px 36px; }
+    }
+  </style>
+</head>
+<body>
+ 
+<div class="bg-mesh"></div>
+<div class="grid-lines"></div>
+<div class="particles" id="particles"></div>
+ 
+<div class="wrapper">
+  <div class="card">
+    <div class="avatar-wrap">
+      <div class="avatar">TJ</div>
+    </div>
+ 
+    <h1 class="name">Toyirov Jasur</h1>
+    <p class="tagline">✦ Shaxsiy Kontakt Sahifasi ✦</p>
+ 
+    <div class="divider"></div>
+ 
+    <div class="contacts">
+ 
+      <a href="tel:+998995114344" class="contact-item">
+        <div class="icon-wrap icon-phone">📞</div>
+        <div class="contact-info">
+          <div class="contact-label">Telefon</div>
+          <div class="contact-value">+998 99 511 43 44</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+ 
+      <a href="https://t.me/jasur_2233" target="_blank" class="contact-item">
+        <div class="icon-wrap icon-tg">✈️</div>
+        <div class="contact-info">
+          <div class="contact-label">Telegram</div>
+          <div class="contact-value">@jasur_2233</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+ 
+      <a href="mailto:jasurt224@gmail.com" class="contact-item">
+        <div class="icon-wrap icon-gmail">📧</div>
+        <div class="contact-info">
+          <div class="contact-label">Gmail</div>
+          <div class="contact-value">jasurt224@gmail.com</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+ 
+    </div>
+ 
+    <div class="footer">
+      Barcha huquqlar himoyalangan &nbsp;·&nbsp; <span>Toyirov Jasur</span> © 2025
+    </div>
+  </div>
+</div>
+ 
+<script>
+  // Generate floating particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.bottom = '-10px';
+    p.style.animationDuration = (8 + Math.random() * 14) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.width = p.style.height = (Math.random() > 0.5 ? '2px' : '3px');
+    p.style.opacity = '0';
+    if (Math.random() > 0.6) p.style.background = '#7b61ff';
+    container.appendChild(p);
+  }
+ 
+  // Cursor glow effect
+  document.addEventListener('mousemove', e => {
+    const el = document.querySelector('.card');
+    const rect = el.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+    const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1);
+    el.style.setProperty('--mx', x + '%');
+    el.style.setProperty('--my', y + '%');
+  });
+</script>
+</body>
+</html>
